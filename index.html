@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SuppStore – Catálogo de Suplementos</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header>
+    <div class="container header-inner">
+      <div class="logo">Supp<span>Store</span></div>
+      <button class="cart-btn" id="open-cart">
+        Lista de Interesse <span class="cart-badge" id="cart-count">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>Catálogo de Suplementos</h1>
+      <p>Filtre por objetivo, confira a tabela nutricional por dose e monte sua lista.</p>
+
+      <div class="controls">
+        <div class="categories" id="category-filters">
+          <button class="cat-btn active" data-cat="Todos">Todos</button>
+          <button class="cat-btn" data-cat="Proteínas">Proteínas</button>
+          <button class="cat-btn" data-cat="Creatina">Creatina</button>
+          <button class="cat-btn" data-cat="Pré-Treino">Pré-Treino</button>
+          <button class="cat-btn" data-cat="Vitaminas">Vitaminas</button>
+        </div>
+
+        <input type="search" id="search-input" class="search-box" placeholder="Buscar suplemento..." />
+      </div>
+    </section>
+
+    <section class="products-grid" id="products-grid"></section>
+  </main>
+
+  <!-- Modal de Detalhes -->
+  <div class="backdrop hidden" id="detail-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <div>
+          <span class="tag-cat" id="modal-cat">Categoria</span>
+          <h3 id="modal-title" class="modal-title">Nome do Produto</h3>
+        </div>
+        <button class="close-btn" id="close-detail">&times;</button>
+      </div>
+      <p id="modal-desc" class="modal-desc"></p>
+
+      <div class="macros-grid">
+        <div class="macro-box">
+          <strong id="macro-1">24g</strong>
+          <span id="macro-1-label">Proteína</span>
+        </div>
+        <div class="macro-box">
+          <strong id="macro-2">3g</strong>
+          <span id="macro-2-label">Carboidratos</span>
+        </div>
+        <div class="macro-box">
+          <strong id="macro-3">120 kcal</strong>
+          <span id="macro-3-label">Valor Energético</span>
+        </div>
+      </div>
+
+      <p class="modal-uso">
+        <strong>Modo de uso:</strong> <span id="modal-uso"></span>
+      </p>
+
+      <div class="modal-footer">
+        <strong class="modal-price" id="modal-price">R$ 0,00</strong>
+        <button class="btn btn-primary" id="modal-add-btn">+ Adicionar à Lista</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Drawer da Lista de Interesse -->
+  <div class="backdrop hidden" id="cart-drawer-backdrop">
+    <div class="drawer">
+      <div class="modal-header drawer-header">
+        <h3>Minha Lista</h3>
+        <button class="close-btn" id="close-cart">&times;</button>
+      </div>
+
+      <div class="cart-items" id="cart-items"></div>
+
+      <div class="cart-footer">
+        <div class="total-row">
+          <span>Total Estimado:</span>
+          <span id="cart-total">R$ 0,00</span>
+        </div>
+        <button class="btn btn-primary btn-full" id="clear-cart">Limpar Lista</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
